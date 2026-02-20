@@ -2,7 +2,7 @@
   <!-- 底部工具栏 -->
   <div class="toolbar">
     <!-- 相册按钮 -->
-    <button class="gallery-btn" @click="showPhotoGallery = true">
+    <button class="gallery-btn" @click="onShowGallery">
       <img v-if="latestPhoto" :src="latestPhoto" alt="最新照片" class="latest-photo-thumb" />
       <span v-else>相册</span>
     </button>
@@ -44,9 +44,6 @@ const props = defineProps({
 // 定义事件
 const emit = defineEmits(['capture', 'mirror-toggle', 'show-gallery']);
 
-// 状态
-const showPhotoGallery = ref(false);
-
 /**
  * 拍摄按钮点击事件
  */
@@ -61,12 +58,12 @@ function onMirrorToggle() {
   emit('mirror-toggle');
 }
 
-// 监听showPhotoGallery变化，向外发送事件
-watch(() => showPhotoGallery.value, (newVal) => {
-  if (newVal) {
-    emit('show-gallery');
-  }
-});
+/**
+ * 显示相册事件
+ */
+function onShowGallery() {
+  emit('show-gallery');
+}
 </script>
 
 <style scoped>
